@@ -1,0 +1,129 @@
+<title>Junk Journalling Advent Calendar</title>
+  <meta charset="UTF-8">
+  <meta name="description" content="2026 Junk Journalling Advent Calendar for crafty ladies.">
+  <meta name="author" content="Nizza S">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700&display=swap">
+<style>
+/* Layout: heading, one prompt "page" for the open door, then 24 small pink journals with elastic bands to pick from. */
+:root {
+  --bg: #FFE3F1; --paper: #FFFFFF; --fg: #3B0A27; --muted: #86456B; --line: #F7B8DA;
+  --kraft: #FF2D9B; --kraft-fg: #3B0A27; --spine: #D4137D; --locked: #F3D3E4; --red: #C9107A; --focus: #3B0A27;
+  --hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --body: "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #2A0A1E; --paper: #3E1230; --fg: #FFE9F5; --muted: #E9A9CC; --line: #6A2352;
+  --kraft: #FF3FA4; --kraft-fg: #3B0A27; --spine: #C21A80; --locked: #351028; --red: #FF7AC2; --focus: #FFE9F5; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #2A0A1E; --paper: #3E1230; --fg: #FFE9F5; --muted: #E9A9CC; --line: #6A2352;
+  --kraft: #FF3FA4; --kraft-fg: #3B0A27; --spine: #C21A80; --locked: #351028; --red: #FF7AC2; --focus: #FFE9F5; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 17px/1.55 var(--body);
+  padding-block: 32px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 860px; margin: 0 auto; }
+h1 { font: 700 clamp(2.6rem, 9vw, 4.4rem)/0.95 var(--hand); margin: 0 0 10px; text-wrap: balance; }
+.sub { color: var(--muted); max-width: 54ch; margin: 0 0 24px; }
+#panel { position: relative; background: var(--paper); border: 1px solid var(--line); padding: 28px 24px 24px; margin-bottom: 28px; min-height: 230px; box-shadow: 0 2px 0 var(--line); transform: rotate(-0.4deg); }
+#panel::before { content: ""; position: absolute; top: -12px; left: 28px; width: 92px; height: 24px; background: var(--kraft); opacity: .85; transform: rotate(-3deg); }
+#panel .day { font: 700 1.1rem var(--hand); color: var(--red); letter-spacing: .02em; }
+#panel h2 { font: 700 2.4rem/1.05 var(--hand); margin: 2px 0 10px; }
+#panel p { margin: 0 0 10px; max-width: 58ch; }
+#panel .need { color: var(--muted); font-size: 15px; border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 14px; }
+#panel .need b { color: var(--fg); }
+.tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; color: var(--muted); font-size: 14px; }
+#grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 14px 12px; padding-top: 6px; }
+.tag { min-width: 0; aspect-ratio: 3 / 4; position: relative; overflow: hidden; background: linear-gradient(to right, transparent calc(100% - 15px), var(--spine) calc(100% - 15px) calc(100% - 11px), transparent calc(100% - 11px)), var(--kraft); color: var(--kraft-fg); border: 0; border-radius: 3px 10px 10px 3px; box-shadow: 3px 3px 0 var(--spine); cursor: pointer; display: flex; flex-direction: column; justify-content: center; gap: 8px; align-items: stretch; text-align: left; padding: 12px 22px 12px 26px; font: 700 12px/1.2 var(--body); transition: transform .15s; }
+.tag::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 14px; background-color: var(--spine); background-image: radial-gradient(circle at 7px 9px, var(--bg) 2.5px, transparent 3px); background-size: 14px 20px; }
+.tag .n { display: block; text-align: center; background: var(--paper); color: var(--red); border-radius: 2px; padding: 4px 0 2px; font: 700 2.1rem/1 var(--hand); }
+.tag:nth-child(3n+1) { transform: rotate(-1.6deg); } .tag:nth-child(3n+2) { transform: rotate(1.2deg); } .tag:nth-child(3n) { transform: rotate(-0.5deg); }
+.tag:not(:disabled):hover { transform: rotate(0) translateY(-3px); }
+.tag.done { background: repeating-linear-gradient(to bottom, transparent 0 17px, var(--line) 17px 18px), var(--paper); color: var(--fg); }
+.tag.done .n { background: transparent; }
+.tag.done::after { content: "made"; position: absolute; bottom: 8px; right: 10px; font: 700 15px var(--hand); color: var(--red); transform: rotate(-6deg); }
+.tag:disabled { background: var(--locked); color: var(--muted); box-shadow: 3px 3px 0 var(--line); cursor: not-allowed; }
+.tag:disabled::before { background-color: var(--line); }
+.tag:disabled .n { background: transparent; color: var(--muted); }
+.tag.current { outline: 3px solid var(--focus); outline-offset: 3px; }
+button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .tag { transition: none; } .tag:not(:disabled):hover { transform: none; } }
+footer { margin-top: 30px; color: var(--muted); font-size: 14px; max-width: 58ch; }
+</style>
+<div class="wrap">
+  <h1>Junk Journalling Advent Calendar</h1>
+  <p class="sub">A junk journal prompt a day for 24 days. Each one takes about ten minutes, uses things already in your craft drawers, and has no wrong way to do it.</p>
+  <section id="panel" aria-live="polite"></section>
+  <div class="tools"><span id="status"></span></div>
+  <div id="grid"></div>
+  <footer>Sharing with your crafting group? Bring finished pages to a meet-up, swap some prompts and stickers with your girlies. Use the "Mark as made" button on each prompt to keep track on this device.</footer>
+</div>
+<script>
+var D = [
+["Tear, don't cut","Tear a scrap from an envelope, flyer or paper bag. Stick it on your page with glue or tape, then write one word for how today feels.","Glue or tape, a pen, any scrap paper"],
+["Ticket stub page","Stick down a receipt, ticket, label or tag from this week. Write where it came from and one detail you remember.","A receipt or label, glue, a pen"],
+["Tea-stain a page","Dab a used, cooled teabag over a blank page and let it dry. Write the date on it in the corner.","A used teabag, a plain page"],
+["Make a pocket","Fold an envelope and stick it onto a page to make a pocket. Slip in a small note or a stray button.","An envelope, glue, a small note"],
+["Colour of the day","Pick one colour. Collect scraps in that colour from around the house and stick them in a patch.","Coloured scraps, glue"],
+["Packaging collage","Cut or tear shapes from a cereal box or wrapper. Overlap them and stick them down to make a picture or a pattern.","Cardboard packaging, scissors, glue"],
+["Three good things","Write three small good things from the past day. Add a doodle next to each one.","A pen"],
+["Food memory","Stick a food label or wrapper on the page. Write a sentence about a meal someone made for you.","A food label, glue, a pen"],
+["Map your street","Draw a simple map of your street or a route you walk. Mark three spots you like with a star.","A pen, plain paper"],
+["One word per song","Think of a song you have heard this week. Write its title and one word for the feeling it gives you.","A pen"],
+["Stamp it","Cut a potato or a cork in half, carve a simple shape, dip it in paint or ink, and print a border.","A potato or cork, ink or paint"],
+["Note to future you","Write a short note to yourself for next December. Fold it and tuck it into your pocket page.","A pen, your pocket page"],
+["Blackout poem","Pick a newspaper or flyer paragraph. Circle a few words that make a line, then colour over the rest.","Old newspaper, a marker"],
+["Thank-you tag","Cut a tag from a cereal box. Write a thank-you to someone nearby and add a loop of string.","Cardboard, string, a pen"],
+["Doodle border","Draw a border around your page with one simple shape repeated: dots, waves, leaves or triangles.","A pen"],
+["Paper washi","Cut thin strips from magazine pages or wrapping scraps. Glue them down as tape along a page edge.","Magazine pages, scissors, glue"],
+["Weather page","Write today's weather in three words. Stick down a leaf, a scrap of blue or grey paper, or a drawn cloud.","A pen, a scrap"],
+["Five senses","List one thing you can see, hear, smell, feel and taste right now.","A pen"],
+["Word hunt","Cut out words from packaging that sum up your year. Stick them down in a pile or in a line.","Packaging, scissors, glue"],
+["A page to share","Make a small page, such as a doodle, a collage or a kind note. Pass it to a neighbour or leave it at a community space.","Any scraps, a pen"],
+["Light page","Today is the shortest day in the northern hemisphere. Fill a page with the lights you can think of, such as candles, lamps and stars.","A pen, yellow or white scraps"],
+["Wrapping paper page","Save a scrap of wrapping paper or old gift tag. Stick it down and write who gave you your favourite gift.","Wrapping scraps, glue, a pen"],
+["Year in a list","List ten things that happened this year, big or small. Underline the one you are happiest about.","A pen"],
+["A wish for us","Write one wish for your community next year. Fold it and tuck it into the pocket page.","A pen, your pocket page"]
+];
+var grid = document.getElementById("grid"), panel = document.getElementById("panel"),
+    statusEl = document.getElementById("status");
+var now = new Date(), inDec = now.getMonth() === 11, today = inDec ? Math.min(now.getDate(), 24) : 24, current = 0;
+var done = {};
+try { done = JSON.parse(localStorage.getItem("scrap-pocket-done") || "{}"); } catch (e) {}
+function save() { try { localStorage.setItem("scrap-pocket-done", JSON.stringify(done)); } catch (e) {} }
+function show(i) {
+  current = i;
+  var d = D[i];
+  panel.innerHTML = "";
+  var day = document.createElement("div"); day.className = "day"; day.textContent = "Tag " + (i + 1) + " of 24";
+  var h = document.createElement("h2"); h.textContent = d[0];
+  var p = document.createElement("p"); p.textContent = d[1];
+  var need = document.createElement("div"); need.className = "need";
+  var b = document.createElement("b"); b.textContent = "You'll need: ";
+  need.append(b, document.createTextNode(d[2]));
+  var mark = document.createElement("button"); mark.type = "button"; mark.className = "markbtn";
+  mark.style.cssText = "margin-top:14px;font:700 14px var(--body);color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:4px;padding:6px 12px;cursor:pointer";
+  mark.textContent = done[i + 1] ? "Mark as not done" : "Mark as made";
+  mark.addEventListener("click", function () { if (done[i + 1]) delete done[i + 1]; else done[i + 1] = 1; save(); show(i); });
+  panel.append(day, h, p, need, mark);
+  render();
+}
+function render() {
+  grid.innerHTML = "";
+  var count = 0;
+  D.forEach(function (d, i) {
+    var day = i + 1, locked = day > today, b = document.createElement("button");
+    b.type = "button"; b.disabled = locked;
+    b.className = "tag" + (done[day] ? " done" : "") + (i === current ? " current" : "");
+    b.setAttribute("aria-label", locked ? "Tag " + day + ", opens December " + day : "Tag " + day + ", " + d[0] + (done[day] ? ", made" : ""));
+    var n = document.createElement("span"); n.className = "n"; n.textContent = day;
+    var t = document.createElement("span"); t.textContent = locked ? "Dec " + day : d[0];
+    b.append(n, t);
+    if (!locked) b.addEventListener("click", function () { show(i); });
+    if (done[day]) count++;
+    grid.appendChild(b);
+  });
+  statusEl.textContent = count + " of 24 pages made";
+}
+show(Math.min(today, 24) - 1);
+</script>
