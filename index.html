@@ -3,28 +3,37 @@
   <meta name="description" content="2026 Junk Journalling Advent Calendar for crafty ladies.">
   <meta name="author" content="Nizza S">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700&display=swap">
 <style>
-/* Layout: heading, one prompt "page" for the open door, then 24 small pink journals with elastic bands to pick from. */
 :root {
   --bg: #FFE3F1; --paper: #FFFFFF; --fg: #3B0A27; --muted: #86456B; --line: #F7B8DA;
-  --kraft: #FF2D9B; --kraft-fg: #3B0A27; --spine: #D4137D; --locked: #F3D3E4; --red: #C9107A; --focus: #3B0A27;
+  --kraft: #FF2D9B; --kraft-fg: #3B0A27; --spine: #D4137D; --locked: #F3D3E4; --red: #C9107A; --focus: #3B0A27; --lilac: #C9A7F5; --butter: #FFE27A;
   --hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
   --body: "Nunito", "Segoe UI", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #2A0A1E; --paper: #3E1230; --fg: #FFE9F5; --muted: #E9A9CC; --line: #6A2352;
-  --kraft: #FF3FA4; --kraft-fg: #3B0A27; --spine: #C21A80; --locked: #351028; --red: #FF7AC2; --focus: #FFE9F5; color-scheme: dark; } }
+  --kraft: #FF3FA4; --kraft-fg: #3B0A27; --spine: #C21A80; --locked: #351028; --red: #FF7AC2; --focus: #FFE9F5; --lilac: #A98AE0; --butter: #FFD54F; color-scheme: dark; } }
 :root[data-theme="dark"] {
   --bg: #2A0A1E; --paper: #3E1230; --fg: #FFE9F5; --muted: #E9A9CC; --line: #6A2352;
-  --kraft: #FF3FA4; --kraft-fg: #3B0A27; --spine: #C21A80; --locked: #351028; --red: #FF7AC2; --focus: #FFE9F5; color-scheme: dark; }
+  --kraft: #FF3FA4; --kraft-fg: #3B0A27; --spine: #C21A80; --locked: #351028; --red: #FF7AC2; --focus: #FFE9F5; --lilac: #A98AE0; --butter: #FFD54F; color-scheme: dark; }
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--fg); font: 17px/1.55 var(--body);
   padding-block: 32px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .wrap { max-width: 860px; margin: 0 auto; }
+.stickers { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-bottom: 20px; }
+.stickers svg { width: 62px; height: 62px; overflow: visible; filter: drop-shadow(1.5px 2px 0 var(--line)); }
+.stickers svg:nth-child(1) { transform: rotate(-8deg); } .stickers svg:nth-child(2) { transform: rotate(7deg); }
+.stickers svg:nth-child(3) { transform: rotate(-4deg); } .stickers svg:nth-child(4) { transform: rotate(10deg); }
+.stickers svg:nth-child(5) { transform: rotate(-6deg); } .stickers svg:nth-child(6) { transform: rotate(5deg); }
+.stickers svg:nth-child(7) { transform: rotate(-9deg); }
+.die { stroke: var(--paper); stroke-width: 6; stroke-linejoin: round; paint-order: stroke fill; }
+.blob { fill: var(--paper); }
+.f-pink { fill: var(--kraft); } .f-deep { fill: var(--spine); } .f-lilac { fill: var(--lilac); } .f-butter { fill: var(--butter); } .f-paper { fill: var(--paper); }
+.ln { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
+.s-fg { stroke: var(--fg); } .s-red { stroke: var(--red); } .s-butter { stroke: var(--butter); } .s-paper { stroke: var(--paper); }
 h1 { font: 700 clamp(2.6rem, 9vw, 4.4rem)/0.95 var(--hand); margin: 0 0 10px; text-wrap: balance; }
-.sub { color: var(--muted); max-width: 54ch; margin: 0 0 24px; }
+.sub { color: var(--muted); }
 #panel { position: relative; background: var(--paper); border: 1px solid var(--line); padding: 28px 24px 24px; margin-bottom: 28px; min-height: 230px; box-shadow: 0 2px 0 var(--line); transform: rotate(-0.4deg); }
 #panel::before { content: ""; position: absolute; top: -12px; left: 28px; width: 92px; height: 24px; background: var(--kraft); opacity: .85; transform: rotate(-3deg); }
 #panel .day { font: 700 1.1rem var(--hand); color: var(--red); letter-spacing: .02em; }
@@ -48,15 +57,24 @@ h1 { font: 700 clamp(2.6rem, 9vw, 4.4rem)/0.95 var(--hand); margin: 0 0 10px; te
 .tag.current { outline: 3px solid var(--focus); outline-offset: 3px; }
 button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .tag { transition: none; } .tag:not(:disabled):hover { transform: none; } }
-footer { margin-top: 30px; color: var(--muted); font-size: 14px; max-width: 58ch; }
+footer { margin-top: 30px; color: var(--muted); font-size: 14px; }
 </style>
 <div class="wrap">
-  <h1>Junk Journalling Advent Calendar</h1>
+  <div class="stickers" aria-hidden="true">
+    <svg viewBox="0 0 64 64"><path class="die f-pink" d="M32 54C10 38 8 22 20 15c6-3 11 0 12 5 1-5 6-8 12-5 12 7 10 23-12 39z"/><path class="ln s-paper" d="M17 25c1-4 4-6 7-6"/></svg>
+    <svg viewBox="0 0 64 64"><circle class="blob" cx="32" cy="32" r="28"/><path class="ln s-fg" d="M24 10l16 28M40 10L24 38"/><circle class="ln s-red" cx="22" cy="46" r="7"/><circle class="ln s-red" cx="42" cy="46" r="7"/></svg>
+    <svg viewBox="0 0 64 64"><g transform="rotate(-20 32 32)"><path class="die f-lilac" d="M8 22h48l-3 5 3 5-3 5 3 5H8l3-5-3-5 3-5z"/><path class="ln s-butter" d="M20 25v14M32 25v14M44 25v14"/></g></svg>
+    <svg viewBox="0 0 64 64"><path class="die f-butter" d="M32 6c2 16 10 24 26 26-16 2-24 10-26 26-2-16-10-24-26-26 16-2 24-10 26-26z"/></svg>
+    <svg viewBox="0 0 64 64"><g class="die f-pink"><circle cx="32" cy="16" r="10"/><circle cx="47" cy="27" r="10"/><circle cx="41" cy="45" r="10"/><circle cx="23" cy="45" r="10"/><circle cx="17" cy="27" r="10"/></g><circle class="f-butter" cx="32" cy="32" r="8"/></svg>
+    <svg viewBox="0 0 64 64"><path class="die f-pink" d="M32 32C14 14 6 24 10 34c4 10 16 6 22-2zM32 32c18-18 26-8 22 2-4 10-16 6-22-2z"/><path class="die f-deep" d="M30 34l-8 18 8-4 2 6 2-6 8 4-8-18z"/><circle class="f-deep" cx="32" cy="32" r="5"/></svg>
+    <svg viewBox="0 0 64 64"><circle class="die f-lilac" cx="32" cy="32" r="22"/><circle class="ln s-paper" cx="32" cy="32" r="14"/><g class="f-paper"><circle cx="27" cy="27" r="2.5"/><circle cx="37" cy="27" r="2.5"/><circle cx="27" cy="37" r="2.5"/><circle cx="37" cy="37" r="2.5"/></g><path class="ln s-red" d="M27 27l10 10M37 27L27 37"/></svg>
+  </div>
+   <h1>Junk Journalling Advent Calendar</h1>
   <p class="sub">A junk journal prompt a day for 24 days. Each one takes about ten minutes, uses things already in your craft drawers, and has no wrong way to do it.</p>
   <section id="panel" aria-live="polite"></section>
   <div class="tools"><span id="status"></span></div>
   <div id="grid"></div>
-  <footer>Sharing with your crafting group? Bring finished pages to a meet-up, swap some prompts and stickers with your girlies. Use the "Mark as made" button on each prompt to keep track on this device.</footer>
+  <footer>Sharing with your group? Bring finished pages to a meet-up, swap a scrap with a neighbour, or leave a page on a community noticeboard. Use the "Mark as made" button on each prompt to keep track on this device.</footer>
 </div>
 <script>
 var D = [
