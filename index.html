@@ -12,7 +12,7 @@
   --body: "Nunito", "Segoe UI", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #2A0A1E; --paper: #3E1230; --fg: #FFE9F5; --muted: #E9A9CC; --line: #6A2352;
+  --bg: #2A0A1E; --paper: #3E1230; --fg: #FFE9F5; --muted: #E9A9CC; --line: #161516;
   --kraft: #FF3FA4; --kraft-fg: #3B0A27; --spine: #C21A80; --locked: #351028; --red: #FF7AC2; --focus: #FFE9F5; --lilac: #A98AE0; --butter: #FFD54F; color-scheme: dark; } }
 :root[data-theme="dark"] {
   --bg: #2A0A1E; --paper: #3E1230; --fg: #FFE9F5; --muted: #E9A9CC; --line: #6A2352;
@@ -55,9 +55,14 @@ h1 { font: 700 clamp(2.6rem, 9vw, 4.4rem)/0.95 var(--hand); margin: 0 0 10px; te
 .tag:disabled::before { background-color: var(--line); }
 .tag:disabled .n { background: transparent; color: var(--muted); }
 .tag.current { outline: 3px solid var(--focus); outline-offset: 3px; }
+.tag.today { outline: 3px dashed var(--focus); outline-offset: 3px; }
+#panel .intro { margin: 0; font: 700 1.9rem/1.15 var(--hand); }
+#panel.reveal > * { animation: pop .35s ease-out; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #panel.reveal > * { animation: none; } }
 button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .tag { transition: none; } .tag:not(:disabled):hover { transform: none; } }
-footer { margin-top: 30px; color: var(--muted); font-size: 14px; }
+footer { margin-top: 30px; color: var(--muted); }
 </style>
 <div class="wrap">
   <div class="stickers" aria-hidden="true">
@@ -69,12 +74,12 @@ footer { margin-top: 30px; color: var(--muted); font-size: 14px; }
     <svg viewBox="0 0 64 64"><path class="die f-pink" d="M32 32C14 14 6 24 10 34c4 10 16 6 22-2zM32 32c18-18 26-8 22 2-4 10-16 6-22-2z"/><path class="die f-deep" d="M30 34l-8 18 8-4 2 6 2-6 8 4-8-18z"/><circle class="f-deep" cx="32" cy="32" r="5"/></svg>
     <svg viewBox="0 0 64 64"><circle class="die f-lilac" cx="32" cy="32" r="22"/><circle class="ln s-paper" cx="32" cy="32" r="14"/><g class="f-paper"><circle cx="27" cy="27" r="2.5"/><circle cx="37" cy="27" r="2.5"/><circle cx="27" cy="37" r="2.5"/><circle cx="37" cy="37" r="2.5"/></g><path class="ln s-red" d="M27 27l10 10M37 27L27 37"/></svg>
   </div>
-   <h1>Junk Journalling Advent Calendar</h1>
-  <p class="sub">A junk journal prompt a day for 24 days. Each one takes about ten minutes, uses things already in your craft drawers, and has no wrong way to do it.</p>
+  <h1>Junk Journalling Advent Calendar</h1>
+  <p class="sub">A junk journal prompt a day for 24 days. Each one takes about ten minutes, uses things already in your recycling or drawers, and has no wrong way to do it.</p>
   <section id="panel" aria-live="polite"></section>
   <div class="tools"><span id="status"></span></div>
   <div id="grid"></div>
-  <footer>Sharing with your crafty group? Bring finished pages to a meet-up, swap a prompt and sticker. Use the "Mark as made" button on each prompt to keep track on this device. Happy Adventing!</footer>
+  <footer>Use the "Mark as made" button on each prompt to keep track on this device. Happy Adventing!</footer>
 </div>
 <script>
 var D = [
@@ -94,11 +99,11 @@ var D = [
 ["Thank-you tag","Cut a tag from a cereal box. Write a thank-you to someone nearby and add a loop of string.","Cardboard, string, a pen"],
 ["Doodle border","Draw a border around your page with one simple shape repeated: dots, waves, leaves or triangles.","A pen"],
 ["Paper washi","Cut thin strips from magazine pages or wrapping scraps. Glue them down as tape along a page edge.","Magazine pages, scissors, glue"],
-["Weather page","Write today's weather in three words. Stick down a leaf, a scrap of blue or grey paper, or a drawn cloud.","A pen, a scrap"],
+["Weather page","Write today's weather in three words. Stick down a leaf, a scrap of blue paper for sky, or a drawn sun or cloud.","A pen, a scrap"],
 ["Five senses","List one thing you can see, hear, smell, feel and taste right now.","A pen"],
 ["Word hunt","Cut out words from packaging that sum up your year. Stick them down in a pile or in a line.","Packaging, scissors, glue"],
 ["A page to share","Make a small page, such as a doodle, a collage or a kind note. Pass it to a neighbour or leave it at a community space.","Any scraps, a pen"],
-["Light page","Today is the shortest day in the northern hemisphere. Fill a page with the lights you can think of, such as candles, lamps and stars.","A pen, yellow or white scraps"],
+["Longest day page","Today is the longest day in the southern hemisphere. Fill a page with summer light, such as sunrise, sunsets, fairy lights, sparklers and fireflies.","A pen, yellow or orange scraps"],
 ["Wrapping paper page","Save a scrap of wrapping paper or old gift tag. Stick it down and write who gave you your favourite gift.","Wrapping scraps, glue, a pen"],
 ["Year in a list","List ten things that happened this year, big or small. Underline the one you are happiest about.","A pen"],
 ["A wish for us","Write one wish for your community next year. Fold it and tuck it into the pocket page.","A pen, your pocket page"]
@@ -124,6 +129,7 @@ function show(i) {
   mark.textContent = done[i + 1] ? "Mark as not done" : "Mark as made";
   mark.addEventListener("click", function () { if (done[i + 1]) delete done[i + 1]; else done[i + 1] = 1; save(); show(i); });
   panel.append(day, h, p, need, mark);
+  panel.classList.remove("reveal"); void panel.offsetWidth; panel.classList.add("reveal");
   render();
 }
 function render() {
@@ -132,7 +138,7 @@ function render() {
   D.forEach(function (d, i) {
     var day = i + 1, locked = day > today, b = document.createElement("button");
     b.type = "button"; b.disabled = locked;
-    b.className = "tag" + (done[day] ? " done" : "") + (i === current ? " current" : "");
+    b.className = "tag" + (done[day] ? " done" : "") + (i === current ? " current" : "") + (inDec && day === today && i !== current ? " today" : "");
     b.setAttribute("aria-label", locked ? "Tag " + day + ", opens December " + day : "Tag " + day + ", " + d[0] + (done[day] ? ", made" : ""));
     var n = document.createElement("span"); n.className = "n"; n.textContent = day;
     var t = document.createElement("span"); t.textContent = locked ? "Dec " + day : d[0];
@@ -143,5 +149,13 @@ function render() {
   });
   statusEl.textContent = count + " of 24 pages made";
 }
-show(Math.min(today, 24) - 1);
+function intro() {
+  current = -1;
+  panel.innerHTML = "";
+  var p = document.createElement("p"); p.className = "intro";
+  p.textContent = inDec ? "Tag " + today + " is ready. Click on the journal door to see today's prompt. Earlier tags are open too." : "Pick any tag below to see its prompt.";
+  panel.appendChild(p);
+  render();
+}
+intro();
 </script>
